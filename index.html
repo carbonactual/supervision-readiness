@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supervision Readiness Self-Test — Carbon Actual</title>
+<meta name="description" content="A 15-question readiness self-test for large Nigerian non-bank fintechs facing bank-style CBN supervision: governance, capital evidence, stress testing, controls, reporting and consumer protection.">
+<style>
+  :root{--ink:#111;--muted:#5b5b5b;--line:#e3e0d8;--bg:#faf8f4;--accent:#0b5d3b;--warn:#8a3b12}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Georgia",serif}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:28px}
+  .kicker{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:30px;line-height:1.15;margin:10px 0 8px}
+  .lede{color:var(--muted);margin:0;font-size:15px}
+  fieldset{border:0;padding:0;margin:0 0 28px}
+  legend{font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  .q{margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid var(--line)}
+  .q p{margin:0 0 10px;font-size:15.5px}
+  label{display:block;font:14px/1.45 system-ui,sans-serif;color:var(--muted);margin:6px 0;cursor:pointer}
+  input[type=radio]{margin-right:8px;accent-color:var(--accent)}
+  button{font:600 15px/1 system-ui,sans-serif;background:var(--ink);color:#fff;border:0;padding:15px 22px;cursor:pointer;width:100%}
+  button:hover{background:var(--accent)}
+  #result{display:none;margin-top:32px;border-top:2px solid var(--ink);padding-top:24px}
+  .score{font:700 46px/1 system-ui,sans-serif;letter-spacing:-.02em}
+  .band{font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+  .gaps li{margin:8px 0;font-size:15px}
+  .cta{margin-top:24px;padding:20px;background:#fff;border:1px solid var(--line)}
+  .cta h3{margin:0 0 8px;font-size:17px}
+  .cta p{margin:0 0 12px;font-size:14.5px;color:var(--muted)}
+  .cta a{display:inline-block;font:600 14px/1 system-ui,sans-serif;background:var(--accent);color:#fff;padding:12px 18px;text-decoration:none}
+  footer{margin-top:36px;font:12.5px/1.5 system-ui,sans-serif;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Carbon Actual · Institute GPT</div>
+  <h1>Supervision Readiness Self-Test</h1>
+  <p class="lede">Fifteen questions for large non-bank fintechs facing bank-style CBN supervision. You get a score, a band, and the three evidence artifacts most likely to be asked for first. No sign-up, nothing stored, everything runs in your browser.</p>
+</header>
+
+<form id="f">
+  <fieldset><legend>1. Governance and fit-and-proper</legend>
+    <div class="q"><p>Board and senior management fit-and-proper files are complete, signed and current for every controlled function.</p>
+      <label><input type="radio" name="q1" value="2">Yes, all files complete and reviewed this cycle</label>
+      <label><input type="radio" name="q1" value="1">Partly, some gaps or stale reviews</label>
+      <label><input type="radio" name="q1" value="0">No, or assembled only on request</label></div>
+    <div class="q"><p>A board-approved risk appetite statement exists, with limits that named committees actually monitor.</p>
+      <label><input type="radio" name="q2" value="2">Yes, with limits and monitoring minutes</label>
+      <label><input type="radio" name="q2" value="1">Statement exists, monitoring is informal</label>
+      <label><input type="radio" name="q2" value="0">No approved statement</label></div>
+    <div class="q"><p>Internal audit or an independent function reports to the board, not to the executive it reviews.</p>
+      <label><input type="radio" name="q3" value="2">Yes, independent reporting line</label>
+      <label><input type="radio" name="q3" value="1">Function exists but reports to management</label>
+      <label><input type="radio" name="q3" value="0">No independent review</label></div>
+  </fieldset>
+
+  <fieldset><legend>2. Capital and liquidity evidence</legend>
+    <div class="q"><p>You can produce a capital adequacy computation on demand, with the basis of every input documented.</p>
+      <label><input type="radio" name="q4" value="2">Yes, computed monthly with input basis</label>
+      <label><input type="radio" name="q4" value="1">Computed, but inputs are not documented</label>
+      <label><input type="radio" name="q4" value="0">Not computed</label></div>
+    <div class="q"><p>Customer funds are segregated and reconciled daily, with a break log and named owner.</p>
+      <label><input type="radio" name="q5" value="2">Daily reconciliation, breaks logged and owned</label>
+      <label><input type="radio" name="q5" value="1">Reconciled periodically, breaks informal</label>
+      <label><input type="radio" name="q5" value="0">No segregation evidence</label></div>
+    <div class="q"><p>Liquidity stress scenarios are run at least quarterly, with results going to the board.</p>
+      <label><input type="radio" name="q6" value="2">Quarterly, board-reported</label>
+      <label><input type="radio" name="q6" value="1">Run occasionally, not board-reported</label>
+      <label><input type="radio" name="q6" value="0">Never run</label></div>
+  </fieldset>
+
+  <fieldset><legend>3. Stress-testing capability</legend>
+    <div class="q"><p>You hold transaction-level data good enough to model a run on deposits or wallet balances by cohort.</p>
+      <label><input type="radio" name="q7" value="2">Yes, cohort-level and reproducible</label>
+      <label><input type="radio" name="q7" value="1">Aggregate only</label>
+      <label><input type="radio" name="q7" value="0">Cannot model it</label></div>
+    <div class="q"><p>Named scenarios are documented with assumptions, and results are versioned so last quarter can be re-run.</p>
+      <label><input type="radio" name="q8" value="2">Documented, versioned, re-runnable</label>
+      <label><input type="radio" name="q8" value="1">Documented once, not reproducible</label>
+      <label><input type="radio" name="q8" value="0">No scenario library</label></div>
+  </fieldset>
+
+  <fieldset><legend>4. Risk and control framework</legend>
+    <div class="q"><p>A control register maps each material risk to an owner, a test, and a last result.</p>
+      <label><input type="radio" name="q9" value="2">Complete register with test results</label>
+      <label><input type="radio" name="q9" value="1">Register exists, testing is partial</label>
+      <label><input type="radio" name="q9" value="0">No register</label></div>
+    <div class="q"><p>Third-party and agent dependencies are inventoried, with exit or fallback plans for the critical ones.</p>
+      <label><input type="radio" name="q10" value="2">Inventoried with tested fallbacks</label>
+      <label><input type="radio" name="q10" value="1">Inventoried, no fallbacks</label>
+      <label><input type="radio" name="q10" value="0">Not inventoried</label></div>
+    <div class="q"><p>Fraud, AML and dispute losses are tracked to root cause, not just to amount.</p>
+      <label><input type="radio" name="q11" value="2">Root-caused, with remediation tracked</label>
+      <label><input type="radio" name="q11" value="1">Tracked by amount only</label>
+      <label><input type="radio" name="q11" value="0">Not tracked</label></div>
+  </fieldset>
+
+  <fieldset><legend>5. Reporting and data lineage</legend>
+    <div class="q"><p>Any figure in a regulatory return can be traced back to source systems without a manual hunt.</p>
+      <label><input type="radio" name="q12" value="2">Traced end to end, documented lineage</label>
+      <label><input type="radio" name="q12" value="1">Traceable with effort</label>
+      <label><input type="radio" name="q12" value="0">Cannot trace reliably</label></div>
+    <div class="q"><p>Returns are reviewed and signed off before submission, with a retained audit trail.</p>
+      <label><input type="radio" name="q13" value="2">Reviewed, signed, retained</label>
+      <label><input type="radio" name="q13" value="1">Reviewed informally</label>
+      <label><input type="radio" name="q13" value="0">Submitted without review</label></div>
+  </fieldset>
+
+  <fieldset><legend>6. Consumer protection</legend>
+    <div class="q"><p>Complaints are logged, timed, and resolved within a stated standard, with breach reporting.</p>
+      <label><input type="radio" name="q14" value="2">Logged, timed, breaches reported</label>
+      <label><input type="radio" name="q14" value="1">Logged, no service standard</label>
+      <label><input type="radio" name="q14" value="0">No complaint log</label></div>
+    <div class="q"><p>You can show, per product, exactly what a customer was told about fees, risk and recourse, and when.</p>
+      <label><input type="radio" name="q15" value="2">Versioned disclosure record per customer</label>
+      <label><input type="radio" name="q15" value="1">Current disclosure only</label>
+      <label><input type="radio" name="q15" value="0">No record</label></div>
+  </fieldset>
+
+  <button type="submit">Score my readiness</button>
+</form>
+
+<div id="result" aria-live="polite">
+  <div class="score" id="score">0</div>
+  <div class="band" id="band"></div>
+  <p id="summary"></p>
+  <h3 style="font-size:17px;margin:20px 0 8px">Your three most likely first requests</h3>
+  <ul class="gaps" id="gaps"></ul>
+  <div class="cta">
+    <h3>Next step</h3>
+    <p>This test scores the shape of your evidence, not its quality. The paid diagnostic reads the actual documents, tests them against the new clauses, and returns a gap report with the missing artifacts named and ordered.</p>
+    <a id="mailto" href="#">Request the full readiness diagnostic</a>
+  </div>
+</div>
+
+<footer>
+  Carbon Actual · Institute GPT. This self-test is diagnostic, not legal advice, and certifies nothing. It runs entirely in your browser: no answers are transmitted or stored. Pricing for the full diagnostic is quoted in NGN on request.
+</footer>
+</div>
+
+<script>
+(function(){
+  var GAPS = {
+    q1:"Board and senior management fit-and-proper files, signed and current for every controlled function",
+    q2:"A board-approved risk appetite statement with monitored limits and committee minutes",
+    q3:"An independent audit reporting line that does not sit under the executive it reviews",
+    q4:"A capital adequacy computation with the basis of every input documented",
+    q5:"Daily customer-fund reconciliation with a break log and a named owner",
+    q6:"Quarterly liquidity stress runs with board reporting",
+    q7:"Cohort-level transaction data good enough to model a wallet run",
+    q8:"A versioned scenario library that last quarter can be re-run against",
+    q9:"A control register mapping each material risk to owner, test and last result",
+    q10:"A third-party and agent dependency inventory with tested fallbacks",
+    q11:"Fraud, AML and dispute losses tracked to root cause with remediation",
+    q12:"Documented data lineage from regulatory figure to source system",
+    q13:"Return review and sign-off with a retained audit trail",
+    q14:"A complaint log with a service standard and breach reporting",
+    q15:"A versioned disclosure record of what each customer was told, and when"
+  };
+  var f = document.getElementById('f');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var total = 0, missing = [];
+    for (var i = 1; i <= 15; i++){
+      var el = f.querySelector('input[name="q'+i+'"]:checked');
+      if (!el){ alert('Please answer question ' + i + ' so the score means something.'); return; }
+      var v = parseInt(el.value, 10);
+      total += v;
+      if (v < 2) missing.push({k:'q'+i, v:v});
+    }
+    var pct = Math.round(total / 30 * 100);
+    var band, summary;
+    if (pct <= 40){ band = 'Band 1 · Exposed'; summary = 'If supervision started next quarter, most of the first requests would be answered from scratch. This is the band where preparation is cheapest relative to the cost of being unprepared.'; }
+    else if (pct <= 65){ band = 'Band 2 · Building'; summary = 'The frame exists but the evidence does not yet survive inspection. Expect requests you can answer partly, which is the most expensive way to be supervised.'; }
+    else if (pct <= 85){ band = 'Band 3 · Ready'; summary = 'You can answer most first requests. The work left is depth and consistency across products, not construction.'; }
+    else { band = 'Band 4 · Supervision-grade'; summary = 'Evidence is in place and reproducible. Focus shifts to keeping it current under examination.'; }
+    missing.sort(function(a,b){ return a.v - b.v; });
+    document.getElementById('score').textContent = pct + '/100';
+    document.getElementById('band').textContent = band;
+    document.getElementById('summary').textContent = summary;
+    var ul = document.getElementById('gaps');
+    ul.innerHTML = '';
+    missing.slice(0,3).forEach(function(m){
+      var li = document.createElement('li');
+      li.textContent = GAPS[m.k];
+      ul.appendChild(li);
+    });
+    if (!missing.length){ ul.innerHTML = '<li>No gaps detected. Ask for the examination file anyway: it tests quality, not shape.</li>'; }
+    var body = 'Readiness score: ' + pct + '/100 (' + band + ')%0A%0AMy three gaps:%0A' + missing.slice(0,3).map(function(m){return '- ' + GAPS[m.k];}).join('%0A') + '%0A%0AInstitution: %0APlease send the scope and NGN pricing for the full diagnostic.';
+    document.getElementById('mailto').href = 'mailto:institutegpt@gmail.com?subject=' + encodeURIComponent('Supervision readiness diagnostic request') + '&body=' + body;
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('result').scrollIntoView({behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
