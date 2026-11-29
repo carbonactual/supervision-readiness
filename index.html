@@ -133,6 +133,7 @@
     <h3>Next step</h3>
     <p>This test scores the shape of your evidence, not its quality. The paid diagnostic reads the actual documents, tests them against the new clauses, and returns a gap report with the missing artifacts named and ordered.</p>
     <a id="mailto" href="#">Request the full readiness diagnostic</a>
+    <a id="report" href="report.html" style="margin-left:8px;background:#fff;color:var(--ink);border:1px solid var(--ink)">Open the gap report</a>
   </div>
 </div>
 
@@ -191,6 +192,8 @@
     if (!missing.length){ ul.innerHTML = '<li>No gaps detected. Ask for the examination file anyway: it tests quality, not shape.</li>'; }
     var body = 'Readiness score: ' + pct + '/100 (' + band + ')%0A%0AMy three gaps:%0A' + missing.slice(0,3).map(function(m){return '- ' + GAPS[m.k];}).join('%0A') + '%0A%0AInstitution: %0APlease send the scope and NGN pricing for the full diagnostic.';
     document.getElementById('mailto').href = 'mailto:institutegpt@gmail.com?subject=' + encodeURIComponent('Supervision readiness diagnostic request') + '&body=' + body;
+    var rep = document.getElementById('report');
+    if (rep) { rep.href = 'report.html?s=' + pct + '&b=' + encodeURIComponent(band) + '&g=' + encodeURIComponent(missing.slice(0,3).map(function(m){return m.k;}).join(',')) + '&l=' + encodeURIComponent(missing.slice(0,3).map(function(m){return GAPS[m.k];}).join('|')); }
     document.getElementById('result').style.display = 'block';
     document.getElementById('result').scrollIntoView({behavior:'smooth'});
   });

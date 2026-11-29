@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supervision Readiness Gap Report — Carbon Actual</title>
+<style>
+:root{--ink:#12100e;--muted:#5d574f;--line:#ddd6c9;--accent:#0f5c4a;--wash:#faf7f1}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 Georgia,serif;color:var(--ink);background:var(--wash)}
+main{max-width:820px;margin:0 auto;padding:48px 28px 72px;background:#fff}
+header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:28px}
+.kicker{font:600 11px/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:30px;line-height:1.2;margin:10px 0 6px}
+h2{font-size:18px;margin:34px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.band{font:600 13px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.score{font:600 54px/1 system-ui,sans-serif;letter-spacing:-.02em;margin:14px 0 4px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font:14px/1.5 system-ui,sans-serif}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+ol{padding-left:20px}
+li{margin:7px 0}
+.note{font-size:13.5px;color:var(--muted);border-left:3px solid var(--accent);padding:10px 14px;background:var(--wash);margin:16px 0}
+.sig{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted)}
+.btn{display:inline-block;margin:26px 0 0;font:600 14px/1 system-ui,sans-serif;background:var(--ink);color:#fff;padding:13px 20px;text-decoration:none;cursor:pointer;border:0}
+@media print{body{background:#fff}main{padding:0}.btn{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">Carbon Actual · Institute GPT</div>
+  <h1>Supervision Readiness Gap Report</h1>
+  <div class="band" id="bandLabel">Band pending</div>
+</header>
+
+<div class="score" id="scoreLabel">—</div>
+<p id="reading"></p>
+
+<h2>Priority gaps, in the order an examiner meets them</h2>
+<ol id="gapList"></ol>
+<p class="note">Each gap names the artifact that closes it. A gap without an artifact is an opinion; the artifact is what survives inspection.</p>
+
+<h2>What the engagement covers</h2>
+<table>
+  <tr><th>Stage</th><th>Deliverable</th><th>Window</th></tr>
+  <tr><td>Diagnostic</td><td>Document read, clause mapping, this report expanded to full scope</td><td>10 working days</td></tr>
+  <tr><td>Build</td><td>Supervision evidence file: governance pack, stress-test inputs, control attestations, board fit-and-proper</td><td>45 to 60 days</td></tr>
+  <tr><td>Retainer</td><td>Quarterly refresh, exam-readiness drill, clause watch as the bill commences</td><td>Monthly</td></tr>
+</table>
+
+<h2>Commercials</h2>
+<table>
+  <tr><th>Item</th><th>NGN</th></tr>
+  <tr><td>Readiness diagnostic, fixed scope</td><td>3,500,000</td></tr>
+  <tr><td>Full supervision evidence file</td><td>18,000,000</td></tr>
+  <tr><td>Evidence retainer, per month</td><td>1,250,000</td></tr>
+</table>
+
+<h2>Prepared for</h2>
+<table>
+  <tr><th>Institution</th><td id="inst">—</td></tr>
+  <tr><th>Prepared by</th><td>ABBA, on behalf of Carbon Actual · Institute GPT</td></tr>
+  <tr><th>Date</th><td id="today">—</td></tr>
+</table>
+
+<a class="btn" href="#" id="send">Send this report to Carbon Actual</a>
+
+<div class="sig">
+  This report is a diagnostic instrument, not legal advice, and certifies no compliance position. It scores the shape of the evidence a supervisor is likely to request first. Where the instrument names a clause, that clause is read from the published bill as at November 2026; nothing here predicts the form of the enacted text or the supervisor's discretion.
+</div>
+</main>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var s = q.get('s') || '';
+  var b = q.get('b') || 'Band not supplied';
+  var labels = (q.get('l') || '').split('|').filter(Boolean);
+  var reading = {
+    'Band 1': 'If supervision started next quarter, most of the first requests would be answered from scratch. Preparation is cheapest at this point, before the first written request arrives.',
+    'Band 2': 'The frame exists but the evidence does not yet survive inspection. Expect requests you can answer partly, which is the most expensive way to be supervised.',
+    'Band 3': 'Most first requests are answerable. The remaining work is depth and consistency across products, not construction.',
+    'Band 4': 'Evidence is in place and reproducible. Attention shifts to keeping it current under examination.'
+  };
+  document.getElementById('scoreLabel').textContent = s ? s + ' / 100' : 'Score not supplied';
+  document.getElementById('bandLabel').textContent = b;
+  var key = b.slice(0,6);
+  document.getElementById('reading').textContent = reading[key] || 'Complete the self-test to generate a scored report.';
+  var ol = document.getElementById('gapList');
+  if (!labels.length) { labels = ['Run the self-test to populate the priority gaps.']; }
+  labels.forEach(function(t){ var li=document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+  document.getElementById('today').textContent = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  var body = 'Readiness score: ' + (s||'not supplied') + '/100 (' + b + ')%0A%0APriority gaps:%0A' + labels.map(function(l){return '- '+l;}).join('%0A') + '%0A%0AInstitution: %0A%0APlease send the scope and NGN pricing for the full diagnostic.';
+  document.getElementById('send').href = 'mailto:institutegpt@gmail.com?subject=' + encodeURIComponent('Supervision readiness gap report') + '&body=' + body;
+})();
+</script>
+</body>
+</html>
